@@ -1,56 +1,81 @@
+<div align="center">
+
 # Sertifikat Peserta STARTALK 2026
 
-Arsip resmi indeks dan pendistribusian *e-certificate* peserta **STARTALK 2026** (*Science, Technology, and Research Talk*) — **“Intelligent Minds, Infinite Innovation”**, diselenggarakan oleh **Kementerian Riset, Penalaran, dan Keilmuan BEM PM Universitas Udayana**.
+**Science, Technology, and Research Talk — *“Intelligent Minds, Infinite Innovation”***  
+Diselenggarakan oleh **Kementerian Riset, Penalaran, dan Keilmuan**  
+**BEM PM Universitas Udayana Tahun 2026**
+
+![Tanggal](https://img.shields.io/badge/Tanggal-8_November_2026-4f46e5?style=for-the-badge)
+![Format](https://img.shields.io/badge/Format-Hybrid_•_Universitas_Udayana-0ea5e9?style=for-the-badge)
+![Total Sertifikat](https://img.shields.io/badge/Total-686_Sertifikat-10b981?style=for-the-badge)
+
+[**🔍 Cek Daftar Nama Peserta**](./daftar_peserta.csv) &nbsp;&nbsp;•&nbsp;&nbsp; [**📂 Buka Google Drive Utama**](https://drive.google.com/drive/folders/1OgtzuMDfWz23D5CPtQ1RSmZZhKTAj4w7)
+
+</div>
 
 ---
 
 ## Cara Mengambil Sertifikat
 
-Seluruh sertifikat peserta (**686 peserta unik**, total ~1,33 GB dalam format PDF) disimpan di **Google Drive** dan dibagi ke dalam 5 folder Batch. Indeks lengkapnya tersedia di repositori ini supaya kamu bisa langsung cek lokasi file sebelum membuka Drive.
+Ikuti 3 langkah berikut untuk menemukan dan mengunduh *e-certificate* kamu:
 
-1. **Cek nama dan batch kamu** di [**`daftar_peserta.csv`**](./daftar_peserta.csv)  
-   Buka file tersebut di GitHub, tekan `Ctrl + F` (atau pakai kotak pencarian di halaman file), lalu ketik nama lengkapmu. Catat kolom **`batch`**, **`nomor_batch`**, dan **`path_file`** (contoh: `Batch 2` — nomor `16` — `16_Muhammad Alfin Adha.pdf`).
-2. **Buka folder Google Drive batch yang sesuai** pada tabel di bawah, atau akses [**Folder Master Google Drive**](https://drive.google.com/drive/folders/1OgtzuMDfWz23D5CPtQ1RSmZZhKTAj4w7).
-3. **Buka subfolder `SERTIFIKAT PESERTA STARTALK/`** di dalam Drive tersebut, lalu cari dan unduh file PDF sesuai nomor & namamu.
+1. **Cari namamu di [Daftar Nama Peserta](./daftar_peserta.csv)**  
+   Klik link tersebut, lalu ketik namamu di kolom pencarian pada bagian atas tabel *(jika membuka lewat HP, gunakan menu **"Cari di halaman"** / **"Find in page"** di browser)*. Catat kamu berada di **Batch berapa** dan **nomor berapa** (contoh: `Batch 2`, nomor `16`).
+2. **Buka folder Google Drive sesuai Batch kamu**  
+   Pilih link folder pada tabel di bawah ini, lalu masuk ke folder **`SERTIFIKAT PESERTA STARTALK`**.
+3. **Unduh file sertifikatmu**  
+   Cari file PDF dengan nomor dan namamu (contoh: `16_Muhammad Alfin Adha.pdf`), lalu tekan tombol **Download**.
 
-| Batch | Jumlah Peserta | Rentang Nomor | Link Google Drive |
-| --- | ---: | --- | --- |
-| **Batch 1** | 98 | `1` – `98` | [Buka Batch 1](https://drive.google.com/drive/folders/123jewTZQT6eANsJWSO0cclLnGtJ0Q9xS?usp=drive_link) |
-| **Batch 2** | 194 | `1` – `200` *(6 duplikat dibersihkan)* | [Buka Batch 2](https://drive.google.com/drive/folders/19U83PH92mNTlZAEWI0wLceTp8UeLwDwy?usp=drive_link) |
-| **Batch 3** | 197 | `1` – `200` *(3 duplikat dibersihkan)* | [Buka Batch 3](https://drive.google.com/drive/folders/1HMZH9mB4EWTGCruxvxXyWsjIKuaL5Uj6?usp=drive_link) |
-| **Batch 4** | 97 | `1` – `99` *(2 duplikat dibersihkan)* | [Buka Batch 4](https://drive.google.com/drive/folders/1LN7UDknH4vssCWfNh8lwdzps_I54U3Cj?usp=drive_link) |
-| **Batch 5** | 100 | `1` – `103` *(3 duplikat dibersihkan)* | [Buka Batch 5](https://drive.google.com/drive/folders/1UPAFjXQMdnY9GriG7pykf-bK09UGbSPr?usp=drive_link) |
+> [!TIP]
+> **Cara lebih cepat dari HP:** Kamu bisa langsung membuka [**Google Drive Utama**](https://drive.google.com/drive/folders/1OgtzuMDfWz23D5CPtQ1RSmZZhKTAj4w7), lalu ketik namamu di kotak pencarian Google Drive bagian paling atas untuk langsung menemukan file sertifikatmu.
 
-> **Catatan untuk Peserta:**  
-> Jika nama kamu tidak ditemukan di `daftar_peserta.csv` atau terdapat kesalahan penulisan nama pada file PDF, silakan hubungi panitia melalui grup komunikasi resmi peserta STARTALK 2026.
+### Daftar Folder Sertifikat per Batch
+
+| Batch | Jumlah Peserta | Rentang Nomor File | Link Unduhan |
+| :--- | :---: | :---: | :--- |
+| **Batch 1** | 98 peserta | `1` – `98` | [**📂 Buka Folder Batch 1**](https://drive.google.com/drive/folders/123jewTZQT6eANsJWSO0cclLnGtJ0Q9xS?usp=drive_link) |
+| **Batch 2** | 194 peserta | `1` – `200` | [**📂 Buka Folder Batch 2**](https://drive.google.com/drive/folders/19U83PH92mNTlZAEWI0wLceTp8UeLwDwy?usp=drive_link) |
+| **Batch 3** | 197 peserta | `1` – `200` | [**📂 Buka Folder Batch 3**](https://drive.google.com/drive/folders/1HMZH9mB4EWTGCruxvxXyWsjIKuaL5Uj6?usp=drive_link) |
+| **Batch 4** | 97 peserta | `1` – `99` | [**📂 Buka Folder Batch 4**](https://drive.google.com/drive/folders/1LN7UDknH4vssCWfNh8lwdzps_I54U3Cj?usp=drive_link) |
+| **Batch 5** | 100 peserta | `1` – `103` | [**📂 Buka Folder Batch 5**](https://drive.google.com/drive/folders/1UPAFjXQMdnY9GriG7pykf-bK09UGbSPr?usp=drive_link) |
+
+> [!NOTE]
+> **Ada kendala atau kesalahan penulisan nama?**  
+> Jika namamu tidak ditemukan di daftar peserta, atau terdapat salah ketik nama pada sertifikat PDF, silakan hubungi panitia melalui grup resmi peserta STARTALK 2026.
 
 ---
 
 ## Tentang STARTALK 2026
 
-STARTALK 2026 adalah seminar dan ruang diskusi interaktif mengenai perkembangan teknologi, riset, dan *Artificial Intelligence* (AI) bagi mahasiswa maupun masyarakat umum. Mengusung tema **“Intelligent Minds, Infinite Innovation”**, acara ini mendorong generasi muda agar tidak sekadar menjadi pengguna AI, melainkan mampu berpikir kritis, beradaptasi, dan memanfaatkannya secara bijak serta bertanggung jawab.
+**STARTALK 2026** adalah seminar dan ruang diskusi interaktif yang digelar oleh **Kementerian Riset, Penalaran, dan Keilmuan BEM PM Universitas Udayana** untuk memperluas wawasan mahasiswa dan masyarakat umum tentang perkembangan teknologi, riset, serta *Artificial Intelligence* (AI). Mengusung tema **“Intelligent Minds, Infinite Innovation”**, acara ini mengajak peserta tidak sekadar menjadi pengguna teknologi, tetapi juga mampu berpikir kritis, beradaptasi, dan memanfaatkan AI secara bijak dan bertanggung jawab.
 
-- **Waktu**: Minggu, 8 November 2026, pukul 11.00 WITA – selesai
-- **Format**: *Hybrid* — Luring di **Aula Lecture Building Lantai 3, Kampus Jimbaran, Universitas Udayana** & Daring via **Zoom Meeting**
-- **Pendaftaran**: 25 Oktober – 7 November 2026
-- **Nomor Sertifikat**: `B : 374/UN14.C/KM.05.00/2026`
+| Detail Kegiatan | Keterangan |
+| :--- | :--- |
+| **Hari & Tanggal** | Minggu, 8 November 2026 |
+| **Waktu** | 11.00 WITA – selesai |
+| **Metode & Lokasi** | *Hybrid* — Luring di **Aula Lecture Building Lantai 3, Kampus Jimbaran, Universitas Udayana** & Daring via **Zoom Meeting** |
+| **Pendaftaran** | 25 Oktober – 7 November 2026 |
+| **Nomor Sertifikat** | `B : 374/UN14.C/KM.05.00/2026` |
 
-### Pembicara & Moderator
+### Narasumber & Moderator
 
-| Peran | Nama | Profil |
-| --- | --- | --- |
-| **Narasumber** | Dr. Ir. Ngurah Indra ER, S.T., M.Sc., IPU., ASEAN Eng. | *IEEE Student Branch Udayana University Counsellor 2025* |
-| **Narasumber** | Andovi da Lopez | Aktor (*Bapak Paling Jujur*), *content creator*, kreator *Polarisasi Musical* |
-| **Moderator** | Ni Wayan Sinta Sastrawati Mardani | *OPPO Campus Ambassador 2026* |
+| Peran | Nama | Keterangan |
+| :--- | :--- | :--- |
+| **Narasumber** | **Dr. Ir. Ngurah Indra ER, S.T., M.Sc., IPU., ASEAN Eng.** | *IEEE Student Branch Udayana University Counsellor 2025* |
+| **Narasumber** | **Andovi da Lopez** | Aktor (*Bapak Paling Jujur*), *content creator*, dan kreator *Polarisasi Musical* |
+| **Moderator** | **Ni Wayan Sinta Sastrawati Mardani** | *OPPO Campus Ambassador 2026* |
 
-### Catatan Penerbitan Sertifikat
+### Informasi Penerbitan Sertifikat
 
-Peserta mengikuti rangkaian *pre-test* dan *post-test* sebagai bahan evaluasi pemahaman sebelum dan sesudah sesi. Proses penerbitan *e-certificate* memerlukan waktu tambahan setelah hari pelaksanaan karena melalui tahapan verifikasi serta administrasi pengesahan bersama jajaran **Rektorat Universitas Udayana**. Panitia menyampaikan terima kasih atas kesabaran seluruh peserta.
+Selama acara berlangsung, peserta mengikuti sesi *pre-test* dan *post-test* sebagai evaluasi pemahaman materi. Setelah kegiatan selesai, proses penerbitan dan pendistribusian *e-certificate* memerlukan waktu tambahan karena harus melalui tahapan administrasi dan pengesahan bersama jajaran **Rektorat Universitas Udayana**. Terima kasih atas antusiasme dan kesabaran seluruh peserta STARTALK 2026.
 
 ---
 
-## Isi Repositori
+<details>
+<summary>Catatan Arsip untuk Panitia</summary>
 
-- [`daftar_peserta.csv`](./daftar_peserta.csv) — Daftar indeks 686 peserta unik beserta lokasi batch dan nama file PDF masing-masing.
-- [`tools/audit_certificates.py`](./tools/audit_certificates.py) — Script audit panitia untuk cek validitas PDF, deteksi duplikat, normalisasi nama file, dan pembaruan indeks CSV.
-- [`.gitignore`](./.gitignore) — Mengecualikan folder biner `Batch */` dan `_duplicates/` dari riwayat Git.
+- Total arsip aktif terdiri dari **686 sertifikat unik** yang tercatat di [`daftar_peserta.csv`](./daftar_peserta.csv) (14 file duplikat telah dipisahkan dari batch lokal).
+- Validasi dan pembaruan daftar indeks peserta dapat dijalankan melalui [`tools/audit_certificates.py`](./tools/audit_certificates.py).
+
+</details>
