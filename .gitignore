@@ -1,0 +1,14 @@
+# Folder sertifikat biner berukuran besar (~1,33 GB) — didistribusikan via GitHub Releases / Google Drive
+Batch 1/
+Batch 2/
+Batch 3/
+Batch 4/
+Batch 5/
+_duplicates/
+
+# File sistem & sementara
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+__pycache__/
