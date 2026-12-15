@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit, safe deduplication, filename normalization, and indexing for STARTALK 2026 certificates."""
+"""Audit, safe deduplication, optional normalization, and indexing for STARTALK 2026 certificates."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import argparse
 import csv
 import re
 import shutil
-from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,6 +22,7 @@ class CertificateEntry:
     number: int
     raw_name: str
     normalized_key: str
+    spaceless_key: str
     path: Path
     size_bytes: int
     creation_date: str
@@ -39,9 +39,14 @@ def read_pdf_metadata(pdf_path: Path) -> tuple[bool, int, str]:
 
 
 def normalize_key(raw_name: str) -> str:
-    """Return a canonical lowercase key for duplicate detection."""
+    """Return a canonical lowercase key preserving word spaces."""
     cleaned = raw_name.replace("’", "'").replace("_", "'")
     return re.sub(r"\s+", " ", cleaned.strip()).lower()
+
+
+def spaceless_key(raw_name: str) -> str:
+    """Return an alphanumeric-only lowercase key to catch spacing revisions."""
+    return re.sub(r"[^a-z0-9]", "", normalize_key(raw_name))
 
 
 def format_target_name(raw_name: str) -> str:
@@ -52,6 +57,16 @@ def format_target_name(raw_name: str) -> str:
         words = [word[0].upper() + word[1:].lower() for word in cleaned.split(" ") if word]
         return " ".join(words)
     return cleaned
+
+
+def collect_batch_pdfs(batch_dir: Path) -> list[Path]:
+    """Collect PDFs from either '<Batch>/SERTIFIKAT PESERTA STARTALK/' or '<Batch>/'."""
+    cert_subdir = batch_dir / BATCH_SUBDIR
+    files: list[Path] = []
+    if cert_subdir.is_dir():
+        files.extend(p for p in cert_subdir.iterdir() if p.is_file())
+    files.extend(p for p in batch_dir.iterdir() if p.is_file())
+    return sorted(files)
 
 
 def scan_certificates(root: Path) -> tuple[list[CertificateEntry], list[tuple[Path, str]]]:
@@ -66,13 +81,7 @@ def scan_certificates(root: Path) -> tuple[list[CertificateEntry], list[tuple[Pa
 
     for batch_dir in batch_dirs:
         batch_num = int(BATCH_RE.match(batch_dir.name).group(1))  # type: ignore[union-attr]
-        cert_dir = batch_dir / BATCH_SUBDIR
-        if not cert_dir.is_dir():
-            continue
-
-        for pdf_path in sorted(cert_dir.iterdir()):
-            if not pdf_path.is_file():
-                continue
+        for pdf_path in collect_batch_pdfs(batch_dir):
             match = FILENAME_RE.match(pdf_path.name)
             if not match:
                 invalid_files.append((pdf_path, "Filename does not match '<num>_<name>.pdf'"))
@@ -91,6 +100,7 @@ def scan_certificates(root: Path) -> tuple[list[CertificateEntry], list[tuple[Pa
                     number=num,
                     raw_name=raw_name,
                     normalized_key=normalize_key(raw_name),
+                    spaceless_key=spaceless_key(raw_name),
                     path=pdf_path,
                     size_bytes=pdf_path.stat().st_size,
                     creation_date=creation_date,
@@ -102,14 +112,21 @@ def scan_certificates(root: Path) -> tuple[list[CertificateEntry], list[tuple[Pa
 
 
 def find_duplicates(entries: list[CertificateEntry]) -> list[tuple[CertificateEntry, CertificateEntry]]:
-    """Return list of (kept_entry, duplicate_entry) pairs sorted by earliest occurrence."""
+    """Return (kept_entry, duplicate_entry) pairs; keep newer revision if spacing changed."""
     seen: dict[str, CertificateEntry] = {}
     duplicates: list[tuple[CertificateEntry, CertificateEntry]] = []
     for entry in entries:
-        if entry.normalized_key in seen:
-            duplicates.append((seen[entry.normalized_key], entry))
+        existing = seen.get(entry.spaceless_key)
+        if existing is None:
+            seen[entry.spaceless_key] = entry
+            continue
+
+        # If spacing differs (e.g. a later spelling/spacing correction), keep the newer batch/export.
+        if existing.normalized_key != entry.normalized_key and entry.creation_date > existing.creation_date:
+            duplicates.append((entry, existing))
+            seen[entry.spaceless_key] = entry
         else:
-            seen[entry.normalized_key] = entry
+            duplicates.append((existing, entry))
     return duplicates
 
 
@@ -127,25 +144,27 @@ def quarantine_duplicates(
     root: Path,
     duplicates: list[tuple[CertificateEntry, CertificateEntry]],
 ) -> None:
-    """Move duplicate PDFs into _duplicates/<Batch>/ and record DUPLICATES_LOG.csv."""
+    """Move duplicate PDFs into _duplicates/<Batch>/ and append to DUPLICATES_LOG.csv."""
     quarantine_root = root / "_duplicates"
     quarantine_root.mkdir(exist_ok=True)
     log_path = quarantine_root / "DUPLICATES_LOG.csv"
+    write_header = not log_path.exists() or log_path.stat().st_size == 0
 
-    with log_path.open("w", newline="", encoding="utf-8") as handle:
+    with log_path.open("a", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(
-            [
-                "nama_peserta",
-                "kept_batch",
-                "kept_file",
-                "kept_size_bytes",
-                "quarantined_batch",
-                "quarantined_file",
-                "quarantined_size_bytes",
-                "quarantined_path",
-            ]
-        )
+        if write_header:
+            writer.writerow(
+                [
+                    "nama_peserta",
+                    "kept_batch",
+                    "kept_file",
+                    "kept_size_bytes",
+                    "quarantined_batch",
+                    "quarantined_file",
+                    "quarantined_size_bytes",
+                    "quarantined_path",
+                ]
+            )
         for kept, dup in duplicates:
             dest_dir = quarantine_root / dup.batch
             dest_dir.mkdir(parents=True, exist_ok=True)
@@ -153,7 +172,7 @@ def quarantine_duplicates(
             shutil.move(str(dup.path), str(dest_path))
             writer.writerow(
                 [
-                    format_target_name(kept.raw_name),
+                    kept.raw_name,
                     kept.batch,
                     kept.path.name,
                     kept.size_bytes,
@@ -202,7 +221,8 @@ def export_index(root: Path, entries: list[CertificateEntry]) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Quarantine duplicates, normalize names, and export index")
+    parser.add_argument("--apply", action="store_true", help="Quarantine duplicates and export index")
+    parser.add_argument("--normalize", action="store_true", help="Also normalize ALL-CAPS/lowercase filenames")
     parser.add_argument("--export-index", action="store_true", help="Export daftar_peserta.csv without modifying PDFs")
     args = parser.parse_args()
 
@@ -211,7 +231,7 @@ def main() -> int:
     duplicates = find_duplicates(entries)
     dup_paths = {dup.path for _, dup in duplicates}
     active_entries = [entry for entry in entries if entry.path not in dup_paths]
-    renames = find_renames(active_entries)
+    renames = find_renames(active_entries) if args.normalize else []
 
     print(f"Total scanned PDFs : {len(entries)}")
     print(f"Invalid/corrupt PDFs: {len(invalid_files)}")
@@ -221,7 +241,7 @@ def main() -> int:
     for path, reason in invalid_files:
         print(f"  [INVALID] {path}: {reason}")
     for kept, dup in duplicates:
-        print(f"  [DUP] {kept.batch}/{kept.path.name} <--> {dup.batch}/{dup.path.name}")
+        print(f"  [DUP] KEEP {kept.batch}/{kept.path.name} <--> MOVE {dup.batch}/{dup.path.name}")
     for entry, target in renames:
         print(f"  [RENAME] {entry.batch}/{entry.path.name} -> {target.name}")
 
